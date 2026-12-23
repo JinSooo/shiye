@@ -1,0 +1,10 @@
+node_modules/
+*.sqlite*
+*.log
+.env*
+.DS_Store
+sources.json*
+heartbeat
+*.plist
+*.pem
+.npmrc

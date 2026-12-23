@@ -1,0 +1,22 @@
+name: Test
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - run: docker compose config -q
+      - run: docker build -t shiye:test .
+      - run: |
+          docker run --rm --network none --read-only -v /data \
+            -v "$PWD/smoke.mjs:/app/smoke.mjs:ro" --cap-drop ALL \
+            --security-opt no-new-privileges shiye:test node smoke.mjs

@@ -1,0 +1,22 @@
+{
+  "name": "shiye",
+  "version": "0.1.0",
+  "description": "从微信收藏文章、记录想法，存入自己的 Notion。",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=24.12.0"
+  },
+  "scripts": {
+    "test": "node --test test.ts template.test.ts",
+    "start": "node main.ts",
+    "setup": "node setup.ts"
+  },
+  "dependencies": {
+    "@mozilla/readability": "^0.6.0",
+    "ipaddr.js": "^2.5.0",
+    "jsdom": "^31.3.0",
+    "qrcode": "^1.5.4"
+  },
+  "license": "MIT"
+}
