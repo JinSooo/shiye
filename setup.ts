@@ -12,9 +12,18 @@ async function setup() {
   const token = process.env.NOTION_TOKEN?.trim() || key('NOTION_TOKEN')
   const parent = pageId(process.env.NOTION_PARENT || '')
   const previous = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : null
-  if (previous && previous.parent !== parent) throw Error('已配置其他父页面，请使用原页面。')
+  if (previous && previous.parent !== parent)
+    throw Error('已配置其他页面，请使用原链接，避免混写。')
   const request = api(token)
-  const sources = await installTemplate(request, parent, previous?.home)
+  // Preserve the existing destination on upgrades from the old three-table installer.
+  let sources
+  if (previous && !previous.container) {
+    for (const id of [previous.link, previous.thought, previous.tag])
+      await request('data_sources/' + id)
+    sources = previous
+  } else {
+    sources = await installTemplate(request, parent)
+  }
   if (previous && Object.keys(sources).some((k) => sources[k] !== previous[k]))
     throw Error('原数据源已变化，请检查模板。')
   if (process.platform === 'darwin' && !process.env.CAPTURE_DATA) {

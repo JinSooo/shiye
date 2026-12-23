@@ -6,7 +6,7 @@
 
 链接、随手记和标签，直接存入自己的 Notion。支持 Mac 和 Docker。
 
-[下载 ZIP](https://github.com/JinSooo/shiye/archive/refs/heads/main.zip)　·　[Mac 安装](#在-mac-上安装)　·　[Docker 部署](#docker-部署)　·　[查看并复制 Notion 模板](https://regular-scabiosa-970.notion.site/43f03d38bd8081f5a50ec527052603d1)
+[下载 ZIP](https://github.com/JinSooo/shiye/archive/refs/heads/main.zip)　·　[Mac 安装](#在-mac-上安装)　·　[Docker 部署](#docker-部署)　·　[查看并复制 Notion 模板](https://regular-scabiosa-970.notion.site/7b403d38bd8083c983b30102effda794)
 
 </div>
 
@@ -22,7 +22,7 @@
 
 </td><td>
 
-<a href="https://regular-scabiosa-970.notion.site/43f03d38bd8081f5a50ec527052603d1"><img src="./docs/notion.jpg" alt="拾页的空白 Notion 模板，包含标签、文章和想法" width="100%"></a>
+<a href="https://regular-scabiosa-970.notion.site/7b403d38bd8083c983b30102effda794"><img src="./docs/notion.jpg" alt="拾页首页的快捷操作、阅读流、思想地和领域" width="100%"></a>
 
 </td></tr>
 </table>
@@ -51,12 +51,15 @@
 
 ## 在 Notion 里找到拾页
 
-**[打开 Notion 模板 ↗](https://regular-scabiosa-970.notion.site/43f03d38bd8081f5a50ec527052603d1)**　·　[查看字段和示例](./TEMPLATE.md)
+**[复制完整的拾页模板 ↗](https://regular-scabiosa-970.notion.site/7b403d38bd8083c983b30102effda794)**　·　[查看模板结构](./TEMPLATE.md)
 
-- **直接安装**　推荐从空白父页面开始，例如「阅读笔记」。安装器会创建「阅读笔记 → 拾页」和三个关联库，完成后在终端显示链接。
-- **先复制再安装**　打开公开模板，点击右上角的「复制」，把副本放进「阅读笔记」并保留名称「拾页」。给集成授权、粘贴链接时都选 **上一级「阅读笔记」**。安装器会查找并校验已有的「拾页」，请勿填写公开网址或副本自身的链接。
+打开模板，点击右上角「复制」，选择你的 Notion 工作区。首页保留了新枝操作系统的布局和交互。
 
-只下载 ZIP 不会创建页面，复制模板也不会自动连接微信。已有收藏不会自动迁移。
+- **阅读流**　新文章进入暂存箱，读完点「归档」。想记两句，可以直接点「写关联笔记」。
+- **思想地**　在「想法」和「批注」之间切换。微信发来的随手记会出现在「想法」里。
+- **领域**　按合辑整理内容。左侧快捷区还能添加文章、记录想法、添加标签和新建合辑。
+
+接下来给**自己的拾页副本**添加 Notion 连接。安装器需要这份副本的链接，请勿填写公开网址、上一级页面或单个数据库的链接。
 
 ## 在 Mac 上安装
 
@@ -65,11 +68,11 @@
 > [!IMPORTANT]
 > 同一个微信绑定只能运行一个实例。扫码时如果提示替换已有机器人，请先取消。
 
-1. 在 [Notion 集成管理页](https://www.notion.so/my-integrations) 创建内部集成，允许读取、插入和更新内容。在同一工作区新建或选中父页面（例如「阅读笔记」），在右上角「•••」的连接菜单中添加该集成，复制页面链接。只需授权这一页。
+1. 在 [Notion 集成管理页](https://www.notion.so/my-integrations) 创建内部集成，允许读取、插入和更新内容。打开同一工作区里刚复制的拾页首页，在右上角「•••」的连接菜单中添加该集成，复制页面链接。只需授权这一页。
 2. [下载 ZIP](https://github.com/JinSooo/shiye/archive/refs/heads/main.zip)，解压，双击 **install.command**。如果系统限制打开脚本，先检查源码，再在终端进入解压目录运行 `bash install.command`。
-3. 按提示粘贴父页面链接和内部集成密钥，用本人微信扫描终端中的二维码。密钥输入时不会显示。二维码显示错行时请拉宽终端窗口重新运行。
+3. 按提示粘贴拾页副本链接和内部集成密钥，用本人微信扫描终端中的二维码。密钥输入时不会显示。二维码显示错行时请拉宽终端窗口重新运行。
 
-安装器会校验并安装独立的 Node.js 24 环境、生成空白「拾页」模板、将凭据写入 macOS 钥匙串并设置当前用户登录自启。无需配置数据库 ID、域名或公网入口。安装完成后，下载目录可以移走。
+安装器会校验并安装独立的 Node.js 24 环境、核对四个数据库及默认合辑、将凭据写入 macOS 钥匙串并设置当前用户登录自启。无需配置数据库 ID、域名或公网入口。安装完成后，下载目录可以移走。
 
 **试一次**　发 `今天想早一点出门 #日常`，收到「已存想法」后，到拾页的「想法」里查看。成功写入会有回执，请勿只凭进程状态判断。
 
@@ -81,11 +84,13 @@
 bash docker-install.sh
 ```
 
-输入同样的页面链接和密钥，扫码后容器在后台启动。也可以由密钥管理工具注入 NOTION_TOKEN、NOTION_PARENT 和已有的 WECHAT_SESSION。会话是包含绑定凭据的敏感数据。Docker 管理员可查看容器环境，请只在可信主机运行，不要公开容器配置或日志。
+输入同样的页面链接和密钥，扫码后容器在后台启动。也可以由密钥管理工具注入 NOTION_TOKEN、NOTION_PARENT（拾页副本链接）和已有的 WECHAT_SESSION。会话是包含绑定凭据的敏感数据。Docker 管理员可查看容器环境，请只在可信主机运行，不要公开容器配置或日志。
 
 - 查看状态用 `docker compose ps`，查看收发用 `docker compose logs --tail 20 capture`。
 - 暂停和恢复分别用 `docker compose stop`、`docker compose start`。不要在未注入凭据时直接重建容器。
 - 队列、去重进度和模板 ID 保存在卷 `state` 的 `/data`。迁移前停旧实例，保留原卷和绑定凭据，避免未处理的消息无法解密。不要执行 `docker compose down -v`。
+
+旧版三表用户更新时请继续提供原安装链接。更新会保留原来的库，不会自动搬迁收藏或替换首页。
 
 ## 日常使用
 
@@ -102,7 +107,7 @@ launchctl bootout "gui/$UID/io.github.shiye.capture"
 launchctl bootstrap "gui/$UID" "$HOME/Library/LaunchAgents/io.github.shiye.capture.plist"
 ```
 
-更新时重新运行安装器，填写原父页面链接，密钥可以留空。若微信绑定已失效，确认没有待处理消息后运行 `bash install.command --login`。更换绑定后，旧会话加密的待处理消息可能无法恢复。
+更新时重新运行安装器，填写首次安装时的链接，密钥可以留空。若微信绑定已失效，确认没有待处理消息后运行 `bash install.command --login`。更换绑定后，旧会话加密的待处理消息可能无法恢复。
 
 卸载时先暂停服务，移走 `~/Library/LaunchAgents/io.github.shiye.capture.plist`，再按需备份和移走 `~/Library/Application Support/Shiye` 与 `~/Library/Logs/Shiye`。在「钥匙串访问」中搜索 `io.github.shiye.capture` 删除对应凭据，在微信和 Notion 取消授权。Notion 中已保存的内容会保留。
 
@@ -116,7 +121,7 @@ launchctl bootstrap "gui/$UID" "$HOME/Library/LaunchAgents/io.github.shiye.captu
 - 读取公开网页时会访问原站和图片服务器。若本机 DNS 返回 198.18.0.0/15 代理地址，会向 Google DNS 查询域名。网站登录、验证码、动态页面都可能导致只保留链接。请尊重原作者和网站使用条款。
 - 仅尝试上传不超过 5 MB 的 HTTPS JPEG、PNG、GIF 和 WebP 图片。上传失败时保留外链，外链可能失效。
 - 本地 SQLite 保存进度和去重信息，待处理消息正文及回执加密保存。写入最多尝试 3 次，回执最多尝试 8 次。回执失败时请先查看 Notion，再决定是否重发。
-- 日志中 `poll ok` 表示微信轮询成功，`capture ok` 表示处理完成，`send ok` 表示回执已发出。Notion 401 请检查密钥，403 或 404 请检查目标工作区、父页面连接及内容权限。
+- 日志中 `poll ok` 表示微信轮询成功，`capture ok` 表示处理完成，`send ok` 表示回执已发出。Notion 401 请检查密钥，403 或 404 请检查目标工作区、副本连接及内容权限。
 - 本项目为独立开源工具，与微信、Notion 无官方隶属关系。接口变化可能影响使用。
 
 </details>

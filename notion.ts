@@ -161,7 +161,7 @@ export async function capture(
   read = scrape,
   restore = (key: string) => undefined,
 ) {
-  const { link, thought, tag } = request.sources
+  const { link, thought, tag, inbox, ideas } = request.sources
   const parsed = parse(input)
   if (!parsed) return '请一次发送一条链接或一段想法，可附 #标签。'
   const { tags, url, note } = parsed
@@ -204,6 +204,7 @@ export async function capture(
     if (!article) {
       article = await create(link, {
         ...props,
+        ...(inbox ? { 所在合辑: rel([inbox]) } : {}),
         标题: title(url),
         原文地址: { url },
       })
@@ -233,6 +234,7 @@ export async function capture(
         thought,
         {
           ...props,
+          ...(ideas ? { 所在合辑: rel([ideas]) } : {}),
           标题: title(name),
           ...(article ? { 关联链接: rel([article.id]) } : {}),
         },

@@ -1,8 +1,3 @@
-// A template is a child page with three databases. Never patch existing pages.
-const text = (content: string) => [{ type: 'text', text: { content } }]
-const relation = (id: string) => ({
-  relation: { data_source_id: id, type: 'single_property', single_property: {} },
-})
 export function pageId(value: string) {
   const raw = value.trim().split(/[?#]/)[0].replace(/\/$/, '').split('/').pop()
   const match = raw?.match(/([a-f0-9]{8}-?[a-f0-9]{4}-?[a-f0-9]{4}-?[a-f0-9]{4}-?[a-f0-9]{12})$/i)
@@ -24,66 +19,76 @@ async function blocks(request, id) {
   } while (cursor)
   return all
 }
-function unique(blocks, type, title) {
-  const matches = blocks.filter((b) => b[type]?.title === title)
-  if (matches.length > 1) throw Error('有多个同名项目，请检查 ' + title)
-  return matches[0]
+// Linked views and Notion buttons belong to the native duplicate. Only read its schema.
+function one(rows, label) {
+  if (rows.length !== 1) throw Error('请检查模板中的「' + label + '」，需要且只能有一个')
+  return rows[0]
 }
-export async function installTemplate(request, parentId, expectedHome?: string) {
-  const parent = (page_id: string) => ({ type: 'page_id', page_id })
-  const foundHome = unique(await blocks(request, parentId), 'child_page', '拾页')
-  if (expectedHome && foundHome?.id !== expectedHome) throw Error('请检查原拾页页面')
-  const home =
-    foundHome ??
-    (await request('pages', {
-      parent: parent(parentId),
-      icon: { type: 'emoji', emoji: '📑' },
-      properties: { title: { title: text('拾页') } },
-      children: [
-        {
-          object: 'block',
-          type: 'paragraph',
-          paragraph: {
-            rich_text: text('从微信发来一条链接，留住一篇文章。写下几句话，记住当时的想法。'),
-          },
-        },
-      ],
-    }))
-  const items = await blocks(request, home.id)
-  async function database(name, properties, inline = true) {
-    const found = unique(items, 'child_database', name)
-    if (expectedHome && !found) throw Error('请检查原数据库 · ' + name)
-    const db = found
-      ? await request('databases/' + found.id)
-      : await request('databases', {
-          parent: parent(home.id),
-          title: text(name),
-          is_inline: inline,
-          initial_data_source: { properties },
-        })
-    if (db.data_sources?.length !== 1) throw Error('请检查数据源数量 · ' + name)
-    const id = db.data_sources[0].id
-    const actual = (await request('data_sources/' + id)).properties
-    for (const [field, definition] of Object.entries(properties)) {
-      const type = Object.keys(definition)[0]
-      const prop = actual[field]
-      if (
-        prop?.type !== type ||
-        (type === 'relation' &&
-          prop.relation?.data_source_id !== definition.relation.data_source_id)
-      )
-        throw Error('请检查模板字段 · ' + name + ' / ' + field)
-    }
-    return id
+export async function installTemplate(request, home) {
+  const items = await blocks(request, home)
+  const pages = [...items]
+  for (const item of items.filter((b) => b.type === 'toggle' && b.has_children))
+    pages.push(...(await blocks(request, item.id)))
+  const database = one(
+    pages.filter((b) => b.child_page?.title === 'Database'),
+    'Database',
+  )
+  const children = await blocks(request, database.id)
+  const ids = {},
+    schema = {}
+  for (const [key, name] of Object.entries({
+    link: 'Link',
+    thought: 'Rich Text',
+    tag: 'Tag',
+    container: 'Container',
+  })) {
+    const block = one(
+      children.filter((b) => b.child_database?.title === name),
+      name,
+    )
+    const db = await request('databases/' + block.id)
+    if (db.parent.page_id !== database.id) throw Error('请检查数据库归属 · ' + name)
+    ids[key] = one(db.data_sources, name).id
+    schema[key] = (await request('data_sources/' + ids[key])).properties
   }
-  const tag = await database('标签', { 名称: { title: {} } }, false)
-  const base = { 标题: { title: {} }, 标签: relation(tag), 创建时间: { date: {} } }
-  const link = await database('文章', {
-    ...base,
-    原文地址: { url: {} },
-    作者: { multi_select: {} },
-    发布日期: { date: {} },
+  for (const [key, fields] of Object.entries({
+    tag: { 名称: 'title' },
+    container: { 名称: 'title', 类型: 'select' },
+    link: {
+      标题: 'title',
+      原文地址: 'url',
+      创建时间: 'date',
+      标签: 'tag',
+      所在合辑: 'container',
+      作者: 'multi_select',
+      发布日期: 'date',
+    },
+    thought: {
+      标题: 'title',
+      创建时间: 'date',
+      标签: 'tag',
+      关联链接: 'link',
+      所在合辑: 'container',
+    },
+  })) {
+    for (const [field, type] of Object.entries(fields)) {
+      const prop = schema[key][field]
+      if (ids[type] ? prop?.relation?.data_source_id !== ids[type] : prop?.type !== type)
+        throw Error('请检查模板字段 · ' + key + ' / ' + field)
+    }
+  }
+  const result = await request('data_sources/' + ids.container + '/query', {
+    filter: { property: '类型', select: { equals: '默认合辑' } },
+    page_size: 100,
   })
-  const thought = await database('想法', { ...base, 关联链接: relation(link) })
-  return { home: home.id, link, thought, tag }
+  if (result.has_more) throw Error('请检查默认合辑数量')
+  function location(name) {
+    return one(
+      result.results.filter(
+        (p) => p.properties.名称.title.map((t) => t.plain_text).join('') === name,
+      ),
+      name,
+    ).id
+  }
+  return { home, ...ids, inbox: location('暂存箱'), ideas: location('想法') }
 }
