@@ -1,6 +1,6 @@
 # 拾页 · Notion 模板
 
-**[打开完整模板，复制到自己的工作区 ↗](https://regular-scabiosa-970.notion.site/7b403d38bd8083c983b30102effda794)**
+**[打开完整模板，复制到自己的工作区 ↗](https://jinso-shiye.notion.site/7b403d38bd8083c983b30102effda794)**
 
 这份模板沿用[新枝操作系统](https://help.xinzhi.zone/output/notion-sync/)的原生布局和按钮。微信收录由拾页完成。复制后，你可以在自己的工作区更改首页标题、封面和视图。
 

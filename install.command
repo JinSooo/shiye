@@ -15,7 +15,7 @@ echo '拾页  ·  准备本地环境'
 bash prepare.sh "$stage"
 
 echo '首次安装请先复制完整模板，在自己的拾页副本上添加 Notion 连接。
-https://regular-scabiosa-970.notion.site/7b403d38bd8083c983b30102effda794'
+https://jinso-shiye.notion.site/7b403d38bd8083c983b30102effda794'
 read -r -p '拾页副本链接  ' NOTION_PARENT
 read -r -s -p 'Notion 密钥（输入隐藏，已安装可留空）  ' NOTION_TOKEN
 printf '\n'

@@ -6,7 +6,7 @@
 
 把链接和想法一起发给微信机器人，拾页会在你的 Notion 里把两者关联起来。
 
-**[复制 Notion 模板](https://regular-scabiosa-970.notion.site/7b403d38bd8083c983b30102effda794)**　·　[安装前准备](#安装前准备)　·　[Mac 安装](#在-mac-上安装)　·　[Docker 部署](#docker-部署)
+**[复制 Notion 模板](https://jinso-shiye.notion.site/7b403d38bd8083c983b30102effda794)**　·　[安装前准备](#安装前准备)　·　[Mac 安装](#在-mac-上安装)　·　[Docker 部署](#docker-部署)
 
 </div>
 
@@ -22,7 +22,7 @@
 
 </td><td>
 
-<a href="https://regular-scabiosa-970.notion.site/7b403d38bd8083c983b30102effda794"><img src="./docs/notion.jpg" alt="拾页首页的快捷操作、阅读流、思想地和领域" width="100%"></a>
+<a href="https://jinso-shiye.notion.site/7b403d38bd8083c983b30102effda794"><img src="./docs/notion.jpg" alt="拾页首页的快捷操作、阅读流、思想地和领域" width="100%"></a>
 
 </td></tr>
 </table>
@@ -61,7 +61,7 @@
 
 Mac 和 Docker 都需要一个能绑定 ClawBot 的个人微信，以及一个可创建内部集成的 Notion 工作区。
 
-1. **复制模板。** 打开[拾页完整模板](https://regular-scabiosa-970.notion.site/7b403d38bd8083c983b30102effda794)，点右上角「复制」，选择自己的工作区。等侧栏出现「拾页」后，打开这份副本。
+1. **复制模板。** 打开[拾页完整模板](https://jinso-shiye.notion.site/7b403d38bd8083c983b30102effda794)，点右上角「复制」，选择自己的工作区。等侧栏出现「拾页」后，打开这份副本。
 2. **创建集成。** 在 [Notion 集成管理页](https://www.notion.so/my-integrations) 为同一个工作区创建内部集成，开启读取、插入和更新内容权限，保存集成密钥。
 3. **授权副本。** 在副本首页右上角点「•••」，通过「连接」添加刚创建的集成，再点「复制链接」。安装时需要这条链接和集成密钥。
 
