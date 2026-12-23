@@ -1,24 +1,71 @@
+<div align="center">
+
 # 拾页 · Shiye
 
 **在微信里随手发，在 Notion 里慢慢读。**
 
-读到一篇好文章，把链接发给微信机器人。顺手写一句为什么想留着，下次打开 Notion，就能看到文章和当时的想法。
+链接、随手记和标签，直接存入自己的 Notion。支持 Mac 和 Docker。
 
-[下载 Mac 安装包](https://github.com/JinSooo/shiye/archive/refs/heads/main.zip) · [Notion 模板](./TEMPLATE.md) · [Docker 部署](#docker-部署) · [MIT 许可证](./LICENSE)
+[下载 ZIP](https://github.com/JinSooo/shiye/archive/refs/heads/main.zip)　·　[Mac 安装](#在-mac-上安装)　·　[Docker 部署](#docker-部署)　·　[查看并复制 Notion 模板](https://regular-scabiosa-970.notion.site/43f03d38bd8081f5a50ec527052603d1)
 
-| 发给机器人的消息 | 拾页会怎么存 |
+</div>
+
+## 一条微信，两条记录
+
+<table>
+<tr><th width="42%">微信里发送</th><th>Notion 里回看</th></tr>
+<tr><td valign="top">
+
+<img src="./docs/wechat.jpg" alt="微信发送 example.com 链接、收藏助手联调和测试标签" width="100%">
+
+这条消息会生成一篇文章、一条关联想法，两边都带有 <b>#测试</b> 标签。
+
+</td><td>
+
+<a href="https://regular-scabiosa-970.notion.site/43f03d38bd8081f5a50ec527052603d1"><img src="./docs/notion.jpg" alt="拾页的空白 Notion 模板，包含标签、文章和想法" width="100%"></a>
+
+</td></tr>
+</table>
+
+左图是微信实发消息，右图是可复制的空白模板。正文提取成功后，微信回执示例如下。
+
+```text
+已收藏 · Example Domain
+已关联想法 · 收藏助手联调
+#测试
+```
+
+### 平时怎么发
+
+读到一篇好文章，复制链接，再写一句为什么想留着。下次翻到这条想法，点「关联链接」就能回到那篇文章。
+
+| 想存什么 | 在微信里这样发 |
 | --- | --- |
-| `https://example.org/post #阅读` | 收藏文章，添加「阅读」标签 |
-| `下次散步试试不带耳机 #生活` | 记录一条想法 |
-| `https://example.org/post 这个开头值得学 #写作` | 保存文章和想法，自动关联两者 |
+| 一篇文章 | `https://example.org/walk #阅读` |
+| 一句话 | `下次散步试试不带耳机 #生活` |
+| 文章和想法 | `https://example.org/walk 下次散步试试不带耳机 #生活` |
 
-每条消息最多一条链接。标签前留空格，可以写多个。重复发送同一网址会补标签。文章无法读取时先保存链接，之后重发可再试。请发送文字或复制链接，分享卡片、图片和语音暂不支持。
+每条消息最多放一个链接。标签前留空格，可以写多个。重复发送同一网址会补上新标签。正文暂时读不到时，拾页会先保存链接，之后可以重发。
+
+> 请发送文字或复制的网址。微信分享卡片、图片和语音暂不支持。
+
+## 在 Notion 里找到拾页
+
+**[打开 Notion 模板 ↗](https://regular-scabiosa-970.notion.site/43f03d38bd8081f5a50ec527052603d1)**　·　[查看字段和示例](./TEMPLATE.md)
+
+- **直接安装**　推荐从空白父页面开始，例如「阅读笔记」。安装器会创建「阅读笔记 → 拾页」和三个关联库，完成后在终端显示链接。
+- **先复制再安装**　打开公开模板，点击右上角的「复制」，把副本放进「阅读笔记」并保留名称「拾页」。给集成授权、粘贴链接时都选 **上一级「阅读笔记」**。安装器会查找并校验已有的「拾页」，请勿填写公开网址或副本自身的链接。
+
+只下载 ZIP 不会创建页面，复制模板也不会自动连接微信。已有收藏不会自动迁移。
 
 ## 在 Mac 上安装
 
-需要能绑定微信 ClawBot 的个人微信，以及可以创建内部集成的 Notion 工作区。Mac 需要保持唤醒、联网。只运行一个实例，已有其他机器人时注意微信的替换提示。
+需要能绑定 ClawBot 的个人微信和可创建内部集成的 Notion 工作区。请保持 Mac 唤醒并联网。
 
-1. 在 [Notion 集成管理页](https://www.notion.so/my-integrations) 创建内部集成，允许读取、插入和更新内容。在同一工作区新建空白父页面，在右上角「•••」的连接菜单中添加该集成，复制页面链接。只需授权这一页。
+> [!IMPORTANT]
+> 同一个微信绑定只能运行一个实例。扫码时如果提示替换已有机器人，请先取消。
+
+1. 在 [Notion 集成管理页](https://www.notion.so/my-integrations) 创建内部集成，允许读取、插入和更新内容。在同一工作区新建或选中父页面（例如「阅读笔记」），在右上角「•••」的连接菜单中添加该集成，复制页面链接。只需授权这一页。
 2. [下载 ZIP](https://github.com/JinSooo/shiye/archive/refs/heads/main.zip)，解压，双击 **install.command**。如果系统限制打开脚本，先检查源码，再在终端进入解压目录运行 `bash install.command`。
 3. 按提示粘贴父页面链接和内部集成密钥，用本人微信扫描终端中的二维码。密钥输入时不会显示。二维码显示错行时请拉宽终端窗口重新运行。
 
@@ -40,7 +87,11 @@ bash docker-install.sh
 - 暂停和恢复分别用 `docker compose stop`、`docker compose start`。不要在未注入凭据时直接重建容器。
 - 队列、去重进度和模板 ID 保存在卷 `state` 的 `/data`。迁移前停旧实例，保留原卷和绑定凭据，避免未处理的消息无法解密。不要执行 `docker compose down -v`。
 
-## Mac 管理
+## 日常使用
+
+<details>
+<summary>Mac · 日志、暂停、更新与卸载</summary>
+
 
 ```sh
 # 查看日志
@@ -55,7 +106,11 @@ launchctl bootstrap "gui/$UID" "$HOME/Library/LaunchAgents/io.github.shiye.captu
 
 卸载时先暂停服务，移走 `~/Library/LaunchAgents/io.github.shiye.capture.plist`，再按需备份和移走 `~/Library/Application Support/Shiye` 与 `~/Library/Logs/Shiye`。在「钥匙串访问」中搜索 `io.github.shiye.capture` 删除对应凭据，在微信和 Notion 取消授权。Notion 中已保存的内容会保留。
 
-## 数据与限制
+</details>
+
+<details>
+<summary>隐私、图片保存与故障排查</summary>
+
 
 - 仅处理绑定用户发来的私聊。消息通过微信 iLink 收取，直接写入你授权的 Notion。没有项目方中转服务。请勿上传含私人访问凭据的链接。
 - 读取公开网页时会访问原站和图片服务器。若本机 DNS 返回 198.18.0.0/15 代理地址，会向 Google DNS 查询域名。网站登录、验证码、动态页面都可能导致只保留链接。请尊重原作者和网站使用条款。
@@ -64,6 +119,10 @@ launchctl bootstrap "gui/$UID" "$HOME/Library/LaunchAgents/io.github.shiye.captu
 - 日志中 `poll ok` 表示微信轮询成功，`capture ok` 表示处理完成，`send ok` 表示回执已发出。Notion 401 请检查密钥，403 或 404 请检查目标工作区、父页面连接及内容权限。
 - 本项目为独立开源工具，与微信、Notion 无官方隶属关系。接口变化可能影响使用。
 
+</details>
+
 ## 开发
 
 使用 Node.js 24.12 或更新的 24.x 版本，运行 `npm ci --ignore-scripts` 和 `npm test`。测试使用模拟消息、临时队列与模拟 Notion 接口。容器离线验证见 [CI](.github/workflows/test.yml)。提交问题前请移除二维码、凭据、私人页面链接和消息正文。
+
+[MIT License](./LICENSE)
