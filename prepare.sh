@@ -15,6 +15,6 @@ echo "$sum  $dest/node.tar.gz" | shasum -a 256 -c -
 tar -xzf "$dest/node.tar.gz" -C "$dest/runtime" --strip-components=1
 rm "$dest/node.tar.gz"
 export PATH="$dest/runtime/bin:/usr/bin:/bin:/usr/sbin:/sbin"
-cp article.ts main.ts notion.ts queue.ts setup.ts template.ts wx.mjs package*.json "$dest/app/"
+cp article.ts sources.ts pdf.mjs main.ts notion.ts queue.ts setup.ts template.ts wx.mjs package*.json "$dest/app/"
 cd "$dest/app"
 npm ci --ignore-scripts --no-fund --no-audit

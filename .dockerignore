@@ -3,4 +3,5 @@
 !package-lock.json
 !*.ts
 !wx.mjs
+!pdf.mjs
 !Dockerfile

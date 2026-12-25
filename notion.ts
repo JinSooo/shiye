@@ -118,7 +118,9 @@ function metadata(data) {
   return props
 }
 async function fillArticle(page, data, request, save, restore) {
-  const parts = data.parts.flatMap((p) => (p.image ? [p] : paragraphs(p.text)))
+  const label = { preview: '页面简介', post: 'X 帖子摘录', partial: 'PDF 前 80 页' }[data.kind]
+  const content = label ? [{ text: label }, ...data.parts] : data.parts
+  const parts = content.flatMap((p) => (p.image ? [p] : paragraphs(p.text)))
   const digest = createHash('sha256').update(JSON.stringify(parts)).digest('hex')
   const saved = restore('page:' + page.id)
   const existing = await children(request, page.id)
@@ -220,7 +222,14 @@ export async function capture(
         replies.push('已保存链接，未能获取正文。')
       } else {
         const external = await fillArticle(article, data, request, save, restore)
-        replies.push('已收藏 · ' + preview(data.title, 24))
+        const action = {
+          preview: '仅存简介',
+          post: '已存帖子摘录',
+          partial: '已存前 80 页',
+          image: '已存图片',
+          readme: '已存 README',
+        }[data.kind]
+        replies.push((action || '已收藏') + ' · ' + preview(data.title, 24))
         if (external) replies.push('部分图片仅保留外链。')
       }
     } else replies.push(placeholder ? '链接已保存过。' : '文章已存在 · ' + preview(name, 24))

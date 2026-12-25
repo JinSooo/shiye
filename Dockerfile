@@ -3,11 +3,11 @@ WORKDIR /app
 COPY package*.json ./
 RUN npm ci --ignore-scripts --omit=dev --no-audit --no-fund
 FROM deps AS test
-COPY *.ts wx.mjs ./
+COPY *.ts pdf.mjs wx.mjs ./
 USER node
 RUN npm test
 FROM deps AS service
-COPY article.ts main.ts notion.ts queue.ts template.ts setup.ts wx.mjs ./
+COPY article.ts sources.ts pdf.mjs main.ts notion.ts queue.ts template.ts setup.ts wx.mjs ./
 RUN mkdir /data && chown node:node /data
 USER node
 ENV CAPTURE_DATA=/data TZ=Asia/Shanghai
